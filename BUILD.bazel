@@ -87,3 +87,12 @@ define_niobe()
 
 load(":targets/monaco.bzl", "define_monaco")
 define_monaco()
+
+load(":targets/parrot.bzl", "define_parrot")
+define_parrot()
+
+load(":targets/kalama.bzl", "define_kalama")
+define_kalama()
+
+load(":targets/waipio.bzl", "define_waipio")
+define_waipio()

@@ -1,9 +1,9 @@
 load(":display_modules.bzl", "display_driver_modules")
 load(":display_driver_build.bzl", "define_target_variant_modules")
-load("//msm-kernel:target_variants.bzl", "get_all_la_variants")
+load("//build:somc.bzl", "SOMC_VARIANTS")
 
 def define_pineapple():
-    for (t, v) in get_all_la_variants():
+    for (t, v) in SOMC_VARIANTS:
         if t == "pineapple":
             define_target_variant_modules(
                 target = t,
@@ -30,6 +30,7 @@ def define_pineapple():
                     "CONFIG_MSM_MMRM",
                     "CONFIG_QTI_HW_FENCE",
                     "CONFIG_QCOM_SPEC_SYNC",
-                    "CONFIG_MSM_EXT_DISPLAY"
+                    "CONFIG_DRM_SDE_SPECIFIC_PANEL",
+                    "CONFIG_MSM_EXT_DISPLAY",
                 ],
             )

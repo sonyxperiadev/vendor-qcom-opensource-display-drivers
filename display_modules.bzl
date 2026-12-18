@@ -174,6 +174,12 @@ module_entry(
          "CONFIG_THERMAL_OF" : [
             "msm/msm_cooling_device.c",
           ],
+         # Sony panel driver
+         "CONFIG_DRM_SDE_SPECIFIC_PANEL" : [
+            "msm/dsi/dsi_panel_driver.c",
+            "msm/dsi/dsi_panel_driver_hw.c",
+            "msm/dsi/incell.c",
+          ],
          "CONFIG_DRM_MSM" : [
             "msm/msm_atomic.c",
             "msm/msm_fb.c",
@@ -205,31 +211,31 @@ module_entry(
             },
       },
       deps = [
-         "//vendor/qcom/opensource/mm-drivers:mm_drivers_headers",
+         "//modules/mm:mm_drivers_headers",
       ],
 
       # Configs are handled by config_options = []
       config_deps = {
          "CONFIG_QTI_HW_FENCE" : [
-             "//vendor/qcom/opensource/mm-drivers/hw_fence:%b_msm_hw_fence",
-             "//vendor/qcom/opensource/synx-kernel:%b_modules",
-             "//vendor/qcom/opensource/synx-kernel:synx_headers",
+             "//modules/mm/hw_fence:%b_msm_hw_fence",
+             "//modules/synx:%b_modules",
+             "//modules/synx:synx_headers",
         ],
         "CONFIG_QCOM_SPEC_SYNC" : [
-            "//vendor/qcom/opensource/mm-drivers/sync_fence:%b_sync_fence",
+            "//modules/mm/sync_fence:%b_sync_fence",
         ],
         "CONFIG_MSM_EXT_DISPLAY" : [
-            "//vendor/qcom/opensource/mm-drivers/msm_ext_display:%b_msm_ext_display",
+            "//modules/mm/msm_ext_display:%b_msm_ext_display",
         ],
         "CONFIG_HDCP_QSEECOM" : [
-            "//vendor/qcom/opensource/securemsm-kernel:%b_hdcp_qseecom_dlkm"
+            "//modules/securemsm:%b_hdcp_qseecom_dlkm"
         ],
         "CONFIG_MSM_MMRM" : [
-            "//vendor/qcom/opensource/mmrm-driver:%b_mmrm_driver",
+            "//modules/mmrm:%b_mmrm_driver",
         ],
         "CONFIG_SMMU_PROXY" : [
-            "//vendor/qcom/opensource/securemsm-kernel:%b_smmu_proxy_dlkm",
-             "//vendor/qcom/opensource/securemsm-kernel:smmu_proxy_headers",
+            "//modules/securemsm:%b_smmu_proxy_dlkm",
+             "//modules/securemsm:smmu_proxy_headers",
         ],
       },
 )
